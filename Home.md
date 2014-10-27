@@ -1,6 +1,8 @@
 Evernest
 ========
 
+**Warning:** Evernest is still under development. Some features may not be fully implemented yet.
+
 Evernest is an easy-to-use event store service.
 
 A large part of daily data come from different kind of log and are not easy to manage. They can be found in very different places and with different representation format.
