@@ -15,3 +15,12 @@ Main features
  * **Open Source** You can install and use your own clone of Evernest. Feel free to customize it!
  * **Multiple streams** Manage many data streams.
  * **Rights managment** Securize your programs data access with user rights.
+
+
+Documentation
+-------------
+
+ * [Concepts: Events, Streams and Rights](https://github.com/Evernest/Evernest/wiki/Concepts:-Events,-Streams-and-Rights)
+ * [API Reference](https://github.com/Evernest/Evernest/wiki/API-Reference)
+ * [Administration Interface](https://github.com/Evernest/Evernest/wiki/Administration-Interface)
+
