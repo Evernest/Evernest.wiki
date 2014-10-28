@@ -17,12 +17,25 @@ Main features
  * **Open Source** You can install and use your own clone of Evernest. Feel free to customize it!
  * **Multiple streams** Manage many data streams.
  * **Rights managment** Securize your programs data access with user rights.
+ * …
 
 
 Documentation
 -------------
 
+If you want to use Evernest as a client, you may need to read the following pages:
+
  * [Concepts: Events, Streams and Rights](https://github.com/Evernest/Evernest/wiki/Concepts:-Events,-Streams-and-Rights)
  * [API Reference](https://github.com/Evernest/Evernest/wiki/API-Reference)
  * [Administration Interface](https://github.com/Evernest/Evernest/wiki/Administration-Interface)
+
+
+Contributors Documentation
+--------------------------
+
+If you intend to hack on Evernest source code, these documentation pages are for you:
+
+ * [Project Organisation](https://github.com/Evernest/Evernest/wiki/Project-Organisation)
+ * [Front-Back API](https://github.com/Evernest/Evernest/wiki/Front-Back-API)
+ * [Coding Guidelines](https://github.com/Evernest/Evernest/wiki/Coding-Guidelines)
 
