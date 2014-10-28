@@ -34,9 +34,9 @@ A stream can be filled by one or more sources. And a single source can push even
 
 For instance, let's imagine you have a stream for your system errors and another one to log all information about, say, your mailing server. You may want your mailing error manager to log errors in both streams. Moreover this will not be the only program to write to the system errors stream.
 
-Actually, sources are an abstraction of programs. It adds a level of indirection since it is just represented as an API key, so that many programs can act as the same source or a single program can access the Evernest API for different streams<sup>\[is that what you meant?\]</sup>. This organisation allows you to deal with complex setups and add sanity mechanisms (different parts of the same program will act as different sources with different rights).
+Actually, sources are an abstraction of programs. It adds a level of indirection since it is just represented as an API key, so that many programs can act as the same source or a single program can have several modules accessing the Evernest API with different rights. This organisation allows you to deal with complex setups and add sanity mechanisms (different parts of the same program will act as different sources with different rights).
 
-Another benefit of this abstraction is that whenever a source gets corrupted (i.e. the API key has been compromised), you can kill it without having to add the new key in each project that you've connected to Evernest. Even though, your Evernest account can fundamentally be used to manage many projects  independently<sup>\[what?\]</sup>.
+Another benefit of this abstraction is that whenever a source gets corrupted (i.e. the API key has been compromised), you can invalidate only the key associated with that program, without having to add a new key in each project that you've connected to Evernest. There is fundamentally no problem in using your Evernest account to manage many independant projects.
 
 
 Rights
@@ -58,7 +58,7 @@ The `Admin` rights can be ignored in most basic projects in which right tables a
 
 But if you want to build a program that helps you managing some streams and sources, you may provide it the `Admin` rights. Note that these rights allow you to get a list of all available sources.
 
-Your base source (i.e. your first API key) is a special key that always keeps the `Admin` rights on all your streams. If this key was to be corrupted, you should regenerate a new one, but you can simply destroy this key<sup>\[what?\]</sup>.
+Your base source (i.e. your first API key) is a special key that always keeps the `Admin` rights on all your streams. If this key was to be corrupted, you cannot simply destroy the key but need to regenerate a new one in order to replace it.
 
 
 User Rights
