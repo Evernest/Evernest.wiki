@@ -1,13 +1,13 @@
 Events
 ------
 
-Evernest data atom is *event*. An event is actually any kind of data, but since these data are ordered chronologically (in the order in which they have been inserted), it is more conveniant to see it as events.
+The data atom in Evernest is the *event*. An event can be any kind of data, but since these pieces of data are ordered chronologically (in the order in which they have been inserted), it is more convenient to think of them as events.
 
-We use the term *event* because a common use case of Evernest is log monitoring and log entries are time-ordered.
+We use the term *event* because a common use case of Evernest is log monitoring, and log entries are time-ordered.
 
-For instance, an event can be the access to a given resource on a web server, or an action in a content manager (add, remove, edit things). It can also be a commit in a project.
+For instance, an event can be an access to a given resource on a web server, or an action in a content manager (adding, removing or editing an object). It can also be a commit in a project.
 
-Technically, events are just strings that you can format as you want.
+Technically, events are just strings that you can format as you wish.
 
 
 Streams
@@ -17,12 +17,12 @@ Events are pushed into some big timelines called *streams*. A stream is nothing 
 
 For instance, a stream can gather all events related to a development project (commits, merges, comments, issues, etc). Or it can be made of your system logs.
 
-Events from a stream can be accessed using two ways:
+Events in a stream are designated by their ID. When you push a new event, Evernest returns you its ID.
+
+Events from a stream can be accessed in two ways:
 
  * Get a random event
- * Get a *slice*, which is all events between two IDs
-
-Events in a stream are designated by their ID. When you push a new event, Evernest returns you its ID.
+ * Get a *slice* of the timeline, i.e. all the events between two IDs
 
 
 Sources
@@ -30,19 +30,19 @@ Sources
 
 A *source* is a program that pushes events though the Evernest API.
 
-A stream can be supplied by one or more sources. And a same source can push events to many streams. It is up to you to organize your streams as you want.
+A stream can be filled by one or more sources. And a single source can push events to many streams. It is up to you to organize your streams as you wish.
 
-For instance, let's imagine you have a stream for your system errors and another one to log all information about, say, your mailing server. You may want your mailing error manager to log error in both streams. Moreover this will not be the only program to write inside the system errors stream.
+For instance, let's imagine you have a stream for your system errors and another one to log all information about, say, your mailing server. You may want your mailing error manager to log errors in both streams. Moreover this will not be the only program to write to the system errors stream.
 
-Actually, sources are an abstraction of programs. It adds a level of indirection since it is just represented as a API key so many programs can acte as the same source or a single program can access Evernest API from different sides. This organisation allows you to deal with complexe setups and add sanity mechanisms (different parts of the same program will act as different sources with different rights).
+Actually, sources are an abstraction of programs. It adds a level of indirection since it is just represented as an API key, so that many programs can act as the same source or a single program can access the Evernest API for different streams<sup>\[is that what you meant?\]</sup>. This organisation allows you to deal with complex setups and add sanity mechanisms (different parts of the same program will act as different sources with different rights).
 
-Another benefit of this abstraction is that whenever a source get corrupted (i.e. the API key has been compromised), you can kill it without needing to add the new key in each project that you've connected to Evernest. Though your Evernest account can fundamentally be used to manage many projects independently.
+Another benefit of this abstraction is that whenever a source gets corrupted (i.e. the API key has been compromised), you can kill it without having to add the new key in each project that you've connected to Evernest. Even though, your Evernest account can fundamentally be used to manage many projects  independently<sup>\[what?\]</sup>.
 
 
 Rights
 ------
 
-In order to organize your streams and the sources that access it, Evernest embeds a basic *right* system.
+In order to organize your streams and the sources that access it, Evernest embeds a basic *rights* system.
 
 A right is the set of actions a given source has on a given stream. The source can:
 
@@ -52,13 +52,13 @@ A right is the set of actions a given source has on a given stream. The source c
  * Read from and write to the stream (`ReadWrite`)
  * Read, write and edit the related table rights (`Admin`)
 
-For instance, the previous mailing application would be able to send errors to the system errors stream but could not read it because it contains information about the whole system.
+For instance, the previous mailing application would be able to send errors to the system errors stream but should not be able to read it because it contains information about the whole system.
 
-The `Admin` rights can be ignored in most basic projects in which right tables are static, namely you manually provide sources their rights and it may not change (although you want to change your workflow).
+The `Admin` rights can be ignored in most basic projects in which right tables are static, i.e. you manually provide sources their rights and it will not be changed by the programs themselves (although you may want to change your workflow at some point).
 
-But if you want to build a program that help you managing some streams and sources, you may provide it the `Admin` rights. Note that these rights allow you to get a list of all available sources.
+But if you want to build a program that helps you managing some streams and sources, you may provide it the `Admin` rights. Note that these rights allow you to get a list of all available sources.
 
-Your base source (i.e. your first API key) is a special key that allways keep the `Admin` right on all your streams. If this key was to be corrupted, you should regenerate a new one, but you can simply destroy this key.
+Your base source (i.e. your first API key) is a special key that always keeps the `Admin` rights on all your streams. If this key was to be corrupted, you should regenerate a new one, but you can simply destroy this key<sup>\[what?\]</sup>.
 
 
 User Rights
@@ -66,12 +66,12 @@ User Rights
 
 Rights are a very powerfull way to keep control on which application does what with which stream, but it becomes tricky when you want to use it in order to work with other people and allow them some actions on some streams.
 
-You could create new sources and give it to your collaborators, but it won't be possible for them to organize them with differents sources and have a flexible workflow on their turn. Sources should remains what they are, namely programs. It should not be a hacky way to give access to some part of your streams or you'll get into trouble sooner or later.
+You could create new sources and give them to your collaborators, but it won't be possible for them to organize themselves with differents sources and have a flexible workflow in turn. Sources should remain what they are, namely programs. It should not be a hacky way to give access to some part of your streams or you'll get into trouble sooner or later.
 
-So we developped another right system, defining relation between people. Right names are the same: `NoRights`, `ReadOnly`, `WriteOnly`, `ReadWrite` and `Admin`.
+So we developped another right system, defining relations between people. Right names are the same: `NoRights`, `ReadOnly`, `WriteOnly`, `ReadWrite` and `Admin`.
 
-But these are the rights a *user* has on a stream. Not a source. Basically, it is a right for a user to create sources writing into it or reading from it. Then the user you give the right to can organise its API keys as he wants.
+But these are the rights a *user* has on a stream, and not a source. Basically, it is a right for a user to create sources writing into or reading from the stream. The user you give the right to can then organise his API keys as he wants.
 
-The `Admin` right allow you to edit user rights. Many users can have it, so that you can easily share streams with other users.
+The `Admin` right allow the user to edit user rights. Many users can have it, so that you can easily share streams with other users.
 
 
