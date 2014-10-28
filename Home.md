@@ -1,6 +1,8 @@
 Evernest
 ========
 
+![Evernest](https://raw.githubusercontent.com/Evernest/Evernest/master/doc/images/logo.png)
+
 **Warning:** Evernest is still under development. Some features may not be fully implemented yet.
 
 Evernest is an easy-to-use event store service.
