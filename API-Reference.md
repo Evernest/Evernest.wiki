@@ -6,16 +6,19 @@ Routes
 
     /Right/{sourceId}/{streamId}
 
-Get the right of the stream.
+Get the [right][right] of the stream. Requires the [key][key] field.
 
     /Right/{sourceId}/{streamId}/Set/{right}
 
-Set the right of the stream.
+Set the [right][right] of the stream. You must be connected.
 
-    /Source/{id}
+    /Source/{sourceId}
+
+Get the source corresponding to the given source id ({[sourceId][sourceId]}).
+
     /Source/New
 
-[Source]
+Creates a new source. You need to give your key, the stream id ([streamId][streamId]), the source name ([sourceName][sourceName]) and the source access right ([accessRight][accessRight]).
 
     /Stream/{id}
     /Stream/{id}/Pull/{arg0}
@@ -36,5 +39,13 @@ Set the right of the stream.
 Data
 ----
 
+<a name="right"></a>
+
     right := None | ReadOnly | WriteOnly | ReadWrite | Admin | Root
 
+
+
+[right]: #right "Get some details"
+[streamId]: #streamId "Get some details"
+[sourceName]: #sourceName "Get some details"
+[accessRight]: #accessRight "Get some details"
