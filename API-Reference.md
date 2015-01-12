@@ -1,20 +1,21 @@
 Evernest API
 ============
 
-Right
------
+Routes
+------
 
     /Right/{sourceId}/{streamId}
+
+Get the right of the stream.
+
     /Right/{sourceId}/{streamId}/Set/{right}
 
-Source
-------
+Set the right of the stream.
 
     /Source/{id}
     /Source/New
 
-Stream
-------
+[Source]
 
     /Stream/{id}
     /Stream/{id}/Pull/{arg0}
@@ -22,14 +23,18 @@ Stream
     /Stream/{id}/Pull/Random
     /Stream/{id}/Push
 
-User
-----
+[Stream]
 
     /User/{id}
     Add user ?
 
-UserRight
----------
+[User]
 
     /UserRight/{id}/{streamId}
+
+
+Data
+----
+
+    right := None | ReadOnly | WriteOnly | ReadWrite | Admin | Root
 
