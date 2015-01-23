@@ -32,7 +32,7 @@ Some errors do add other fields. There is a list of errors you can get:
 Routes
 ------
 
-### `GET /Right/{streamId}`
+### `GET /Right/{StreamId}`
 
 Get the [rights][Right] that your [key][Key] has on the given stream. Return value looks like:
 
@@ -72,7 +72,7 @@ Set the [right][Right] of the given [source][Source] on the given [stream][Strea
 
 ### `GET /Source`
 
-Get some informations on the source corresponding to the given [key][Key]. You need to provide a [key][Key] in field `Key`. You will get your [source key][Key], [source][Source] name, your [source][Source] id, some informations about the user, and a list of related [streams][Strea], with their id and their [right][Right]. Your Return value looks like:
+Get some informations on the source corresponding to the given [key][Key]. You need to provide a [key][Key] in field `Key`. You will get your [source key][Key], [source][Source] name, your [source][Source] id, some informations about the user, and a list of related [streams][Stream], with their id and their [right][Right]. Your Return value looks like:
 
     {
       "Success": true,
@@ -85,8 +85,7 @@ Get some informations on the source corresponding to the given [key][Key]. You n
               "Id": 42,
               "User":
                 {
-                  "Id": 1337,
-                  "Name": "Bob"
+                  "Id": 1337
                 },
               "Streams":
                 [
@@ -126,7 +125,7 @@ Creates a new source. You need to give your [user key][UserKey] and a [source][S
         }
     }
 
-### `* GET /Stream/{StreamId}`
+### `GET /Stream/{StreamId}`
 
 Returns some data concerning the given stream. Need a [key][key] that has [read access][right] on this stream. Return value looks like:
 
@@ -134,24 +133,74 @@ Returns some data concerning the given stream. Need a [key][key] that has [read 
       "Success": true,
       "Response":
         {
-          "Id": 123,
-          "Name": "Example",
-          "Count": 4,
-          "LastEventId": 5678
+          "Stream":
+            {
+              "Id": 123,
+              "Name": "Example",
+              "Count": 4,
+              "LastEventId": 5678
+           }
         }
     }
 
 ### `GET /Stream/{StreamId}/Pull/{EventId}`
 
+Get the [event][Event]. You must provide a [key][Key] that has [read access][Right] to the [stream][Stream]. Return value looks like:
+
+    {
+      "Success": true,
+      "Response":
+        {
+          "Event":
+            {
+              ?
+            }
+        }
+    }
+
 ### `GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}`
+
+Get all events between `FromEventId` and `ToEventId` (inclusive ?). You need to provide a [key][Key] that has [read access][Right] to the [stream][Stream]. Return value looks like:
+
+    {
+      "Succes": true,
+      "Response":
+        {
+          "Events":
+            [
+              {
+                ?
+              }
+            ]
+        }
+    }
+
 
 ### `GET /Stream/{StreamId}/Pull/Random`
 
+Same as `/Stream/{StreamId}/Pull/{EventId}`, except that you don't choose `EventId`.
+
+
 ### `POST /Stream/{StreamId}/Push`
+
+Push a new [event][Event]. You need to provide a [key][Key] that has [write access][Right] to the [stream][Stream]. You must provide a `Message` field in your body containing the new event's message. Return value looks like:
+
+    ?
+
+
+### `* GET /User`
+
+Get informations on the user represented by the [user key][UserKey] that you must provide. Return value looks like:
+
+    ?
+
 
 ### `GET /User/{UserId}`
 
-### `GET /UserRight/{UserId}/{StreamId}`
+Get informations on the user represented by its id. Return value looks like:
+
+    ?
+
 
 
 Data
