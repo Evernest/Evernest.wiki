@@ -16,7 +16,6 @@ Main features
  * **Open Source** You can install and use your own clone of Evernest. Feel free to customize it!
  * **Multiple streams** Manage many data streams.
  * **Rights managment** Securize your programs' data access with user rights.
- * …
 
 
 Documentation
