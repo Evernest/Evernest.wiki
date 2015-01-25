@@ -1,17 +1,18 @@
 Evernest API
 ============
 
-- Overview
-- Authentication
-- Data structures
-  - Overview
+- [Overview](#Overview)
+- [Authentication](#Authentication)
+  - [User keys][UserKey]
+  - [Source keys][Key]
+- [Data structures](#Data_Structures)
   - [Event][Event]
   - [Right][Right]
   - [Stream][Stream]
   - [Source][Source]
   - [User][User]
-- API Routes
-  - Overview
+- [API Routes](#API_Routes)
+  - [Short list](#API_Routes_Short_List)
   - [`/Right`][Route_Right]
   - [`/Stream`][Route_Stream]
   - [`/Source`][Route_Source]
@@ -31,13 +32,50 @@ Authentication system is working with keys. When a program asks something to the
 
 There are two kind of keys: *user* keys and *source* keys.
 
+###### User keys <a name="UserKey"></a>
+
 User keys allow the program that use it to act as if it was you. Such a key can do a lot of things, like create [stream][Stream], [sources][Source], change [rights][Right]… For obvious security reason, and because this case shouldn't happen really often, API doesn't allow a user key to delete anything, or to get or modify informations on your user. These actions can only be done on the website. You can easely create a new or delete a user key with the website.
+
+###### Source keys <a name="Key"></a>
 
 Source keys (or just keys) are really limited keys. They allow a program to authenticate itself as a [source][Source]. Sources only have access to some streams, and can have a really limited access (see [rights][Right]). You can create, modify, delete them with a user key, or directly *via* the website.
 You may want to read [this](https://github.com/Evernest/Evernest/wiki/Concepts:-Events,-Streams-and-Rights#sources) part of the wiki to understand better the concept of source.
 
 To use a key, you simply need to write it in your request. You can write it in the JSon request's body, or as a get parameter. For a source key, the parameter name is simply `Key`. For a user key, the parameter name is `UserKey`. Some API endpoints need a `Key` parameter while some others need a `UserKey` parameter. You can't use a user key as a key, or a key as a user key.
 
+
+
+Data structures
+---------------
+
+###### Event <a name="Event"></a>
+
+An event is only a little message (aka a string) contained by a stream.
+
+###### Right <a name="Right"></a>
+
+Rights are case-insensitive strings, that can have the following values:
+
+    right := None
+          |  ReadOnly
+          |  WriteOnly
+          |  ReadWrite
+          |  Admin
+          |  Root
+
+You can read or modify rights that your sources have on your streams if you're using a user key (see [`/Right`][Route_Right]).
+
+###### Stream <a name="Stream"></a>
+
+A stream is represented by its id. It also has a name that shouldn't be used in your program for anything else than showing it it the user. It can contain a lot of events that you can pull and push (see [`/Stream`][Route_Stream]) if the source you're using is allowed to do so.
+
+###### Source <a name="Source"></a>
+
+A source can be represented either by a key (when you use it to authenticate) or by its id. It also has a name that shouldn't be used in your program for anything else than showing it to the user. Source's id is unique for a user only. Source's id is usefull if you want to modify your source rights *via* a user key (see [`/Source`][Route_Source]).
+
+###### User <a name="User"></a>
+
+From outside, a user is only and id and a name. It can be represented by its id or by one of its user keys. It has access to all its related streams and sources. You can have access to all these informations is you're using a user key (see [`/User`][Route_User]).
 
 
 Errors
@@ -68,10 +106,36 @@ Some errors do add other fields. There is a list of errors you can get:
 - NotImplemented  
   This means that the function you're trying to use isn't fully implemented. You should try later, or post an issue in this repository.
 
-Routes
-------
+API Routes
+----------
 
-### `GET /Right/{StreamId}` <a name="Route_Right"></a>
+Routes with a `*` star do need a user key.  
+Actions (`GET` and `POST`) are indicative, but the API should understand if you were using the other one.  
+The whole API is case-insensitive.
+
+###### Short list <a name="API_Routes_Short_List">
+
+Routes with a `*` star do need a user key.
+
+    GET /Right/{StreamId}
+    * GET /Right/{SourceId}/{StreamId}
+    * POST /Right/{SourceId}/{StreamId}/Set/{Right}
+    
+    GET /Source
+    * GET /Source/{SourceId}
+    * POST /Source/New
+    
+    GET /Stream/{StreamId}
+    GET /Stream/{StreamId}/Pull/{EventId}
+    GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}
+    GET /Stream/{StreamId}/Pull/Random
+    POST /Stream/{StreamId}/Push
+    
+    * GET /User
+    GET /User/{UserId}
+
+
+###### `GET /Right/{StreamId}` <a name="Route_Right"></a>
 
 Get the [rights][Right] that your [key][Key] has on the given stream. Return value looks like:
 
@@ -84,7 +148,7 @@ Get the [rights][Right] that your [key][Key] has on the given stream. Return val
     }
 
 
-### `* GET /Right/{SourceId}/{StreamId}`
+###### `* GET /Right/{SourceId}/{StreamId}`
 
 Get the [rights][Right] the the [source][Source] has on the [stream][Stream]. You must provide a [user key][UserKey]. Return value looks like:
 
@@ -97,7 +161,7 @@ Get the [rights][Right] the the [source][Source] has on the [stream][Stream]. Yo
     }
 
 
-### `* POST /Right/{SourceId}/{StreamId}/Set/{Right}`
+###### `* POST /Right/{SourceId}/{StreamId}/Set/{Right}`
 
 Set the [right][Right] of the given [source][Source] on the given [stream][Stream]. You must provide a [user key][UserKey]. Return value looks like:
 
@@ -110,7 +174,7 @@ Set the [right][Right] of the given [source][Source] on the given [stream][Strea
     }
 
 
-### `GET /Source` <a name="Route_Source"></a>
+###### `GET /Source` <a name="Route_Source"></a>
 
 Get some informations on the source corresponding to the given [key][Key]. You need to provide a [key][Key] in field `Key`. You will get your [source key][Key], [source][Source] name, your [source][Source] id, some informations about the user, and a list of related [streams][Stream], with their id and their [right][Right]. Your Return value looks like:
 
@@ -143,12 +207,12 @@ Get some informations on the source corresponding to the given [key][Key]. You n
     }
 
 
-### `* GET /Source/{SourceId}`
+###### `* GET /Source/{SourceId}`
 
 Same as `GET /Source`, but you must provide a [user key][UserKey], and your [source][Source] id.
 
 
-### `* POST /Source/New`
+###### `* POST /Source/New`
 
 Creates a new source. You need to give your [user key][UserKey] and a [source][Source] name in field `SourceName`. Return value looks like:
 
@@ -166,7 +230,7 @@ Creates a new source. You need to give your [user key][UserKey] and a [source][S
     }
 
 
-### `GET /Stream/{StreamId}` <a name="Route_Stream"></a>
+###### `GET /Stream/{StreamId}` <a name="Route_Stream"></a>
 
 Returns some data concerning the given stream. Need a [key][key] that has [read access][right] on this stream. Return value looks like:
 
@@ -185,7 +249,7 @@ Returns some data concerning the given stream. Need a [key][key] that has [read 
     }
 
 
-### `GET /Stream/{StreamId}/Pull/{EventId}`
+###### `GET /Stream/{StreamId}/Pull/{EventId}`
 
 Get the [event][Event]. You must provide a [key][Key] that has [read access][Right] to the [stream][Stream]. Return value looks like:
 
@@ -201,7 +265,7 @@ Get the [event][Event]. You must provide a [key][Key] that has [read access][Rig
     }
 
 
-### `GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}`
+###### `GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}`
 
 Get all events between `FromEventId` and `ToEventId` (inclusive ?). You need to provide a [key][Key] that has [read access][Right] to the [stream][Stream]. Return value looks like:
 
@@ -219,19 +283,19 @@ Get all events between `FromEventId` and `ToEventId` (inclusive ?). You need to 
     }
 
 
-### `GET /Stream/{StreamId}/Pull/Random`
+###### `GET /Stream/{StreamId}/Pull/Random`
 
 Same as `/Stream/{StreamId}/Pull/{EventId}`, except that you don't choose `EventId`.
 
 
-### `POST /Stream/{StreamId}/Push`
+###### `POST /Stream/{StreamId}/Push`
 
 Push a new [event][Event]. You need to provide a [key][Key] that has [write access][Right] to the [stream][Stream]. You must provide a `Message` field in your body containing the new event's message. Return value looks like:
 
     ?
 
 
-### `* GET /User` <a name="Route_User"></a>
+###### `* GET /User` <a name="Route_User"></a>
 
 Get informations on the user represented by the [user key][UserKey] that you must provide. Return value looks like:
 
@@ -266,7 +330,7 @@ Get informations on the user represented by the [user key][UserKey] that you mus
     }
 
 
-### `GET /User/{UserId}`
+###### `GET /User/{UserId}`
 
 Get informations on the user represented by its id. Return value looks like:
 
@@ -284,25 +348,6 @@ Get informations on the user represented by its id. Return value looks like:
 
 
 
-
-Data
-----
-
-<a name="Key"></a>
-`Key` description here.
-
-<a name="UserKey"></a>
-`UserKey` description here.
-
-<a name="Right"></a>
-
-    right := None | ReadOnly | WriteOnly | ReadWrite | Admin | Root
-
-<a name="Stream"></a>
-`Stream` description here.
-
-<a name="Source"></a>
-`Source` description here.
 
 
 [Key]: #Key "Get some details"
