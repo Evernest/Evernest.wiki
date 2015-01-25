@@ -11,6 +11,9 @@ Evernest API
   - [Stream][Stream]
   - [Source][Source]
   - [User][User]
+- [Responses structure](#Responses_Structure)
+  - [Success](#Responses_Structure_Success)
+  - [Failure](#Responses_Structure_Failure)
 - [API Routes](#API_Routes)
   - [Short list](#API_Routes_Short_List)
   - [`/Right`][Route_Right]
@@ -78,10 +81,26 @@ A source can be represented either by a key (when you use it to authenticate) or
 From outside, a user is only and id and a name. It can be represented by its id or by one of its user keys. It has access to all its related streams and sources. You can have access to all these informations is you're using a user key (see [`/User`][Route_User]).
 
 
-Errors
-------
+Responses strucure <a name="Responses_Structure"></a>
+------------------
 
-Errors always have these fields:
+We are trying to use a coherent pattern for all API responses.
+API responses are always formatted as [JSON](http://json.org/).
+
+Basically, there are two main cases: either your request is successfull, either it's not. You will have a boolean `Success` field at the root of your JSON body, like so:
+
+    {
+      "Success": true|false,
+      ...
+    }
+
+###### Success <a name="Responses_Structure_Success"></a>
+
+If the request succeeded, you'll find a "Response" field containing your response. The whole [API Routes](#API_Routes) section will show the possible successfull responses.
+
+###### Failure <a name="Responses_Structure_Failure"></a>
+
+If it doesn't, you'll have an "Error" field, containing at least a "Message" and an "HelpMessage" field, like so:
 
     {
       "Success": false,
@@ -94,17 +113,14 @@ Errors always have these fields:
 
 Some errors do add other fields. There is a list of errors you can get:
 
-- BadArgument  
-  Add a `Arguments` field to `Error`, which is a list of bad arguments.
+The **BadArgument** error happens when you gave an incorrect value for one (or many) argument(s). This error adds an `Arguments` field which is a list of bad arguments.
 
-- BadRequest  
-  This error mean that your request's body couldn't be parsed correctly.
+The **BadRequest** error happens when your request's body couldn't be parsed correctly, for some reason.
 
-- MissingArgument  
-  Add a `Arguments` field to `Error`, which is a list of missing arguments.
+The **MissingArgument** error happens when a needed value was not given. This error adds an `Arguments` field which is a list of missing arguments.
 
-- NotImplemented  
-  This means that the function you're trying to use isn't fully implemented. You should try later, or post an issue in this repository.
+The **NotImplemented** error happens when you're trying to use a function that isn't fully implemented. You should try later, or post an issue in this repository.
+
 
 API Routes
 ----------
@@ -117,23 +133,32 @@ The whole API is case-insensitive.
 
 Routes with a `*` star do need a user key.
 
+Here is for the [right controller][Route_Right]:
+
     GET /Right/{StreamId}
     * GET /Right/{SourceId}/{StreamId}
     * POST /Right/{SourceId}/{StreamId}/Set/{Right}
+
+Here is for the [source controller][Route_Source]:
     
     GET /Source
     * GET /Source/{SourceId}
     * POST /Source/New
+
+Here is for the [stream controller][Route_Stream]:
     
     GET /Stream/{StreamId}
     GET /Stream/{StreamId}/Pull/{EventId}
     GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}
     GET /Stream/{StreamId}/Pull/Random
     POST /Stream/{StreamId}/Push
+
+Here is for the [user controller][Route_User]:
     
     * GET /User
     GET /User/{UserId}
 
+The following sections give some details on the routes that were listed here, and some example return values.
 
 ###### `GET /Right/{StreamId}` <a name="Route_Right"></a>
 
