@@ -1,6 +1,45 @@
 Evernest API
 ============
 
+- Overview
+- Authentication
+- Data structures
+  - Overview
+  - [Event][Event]
+  - [Right][Right]
+  - [Stream][Stream]
+  - [Source][Source]
+  - [User][User]
+- API Routes
+  - Overview
+  - [`/Right`][Route_Right]
+  - [`/Stream`][Route_Stream]
+  - [`/Source`][Route_Source]
+  - [`/User`][Route_User]
+
+
+Overview
+--------
+
+Not case sensitive
+
+
+Authentication <a name="Authentication"></a>
+--------------
+
+Authentication system is working with keys. When a program asks something to the API, it must provide a key (usually in the http request's body) that will allow him to explain what it is and what it is allowed to do.
+
+There are two kind of keys: *user* keys and *source* keys.
+
+User keys allow the program that use it to act as if it was you. Such a key can do a lot of things, like create [stream][Stream], [sources][Source], change [rights][Right]… For obvious security reason, and because this case shouldn't happen really often, API doesn't allow a user key to delete anything, or to get or modify informations on your user. These actions can only be done on the website. You can easely create a new or delete a user key with the website.
+
+Source keys (or just keys) are really limited keys. They allow a program to authenticate itself as a [source][Source]. Sources only have access to some streams, and can have a really limited access (see [rights][Right]). You can create, modify, delete them with a user key, or directly *via* the website.
+You may want to read [this](https://github.com/Evernest/Evernest/wiki/Concepts:-Events,-Streams-and-Rights#sources) part of the wiki to understand better the concept of source.
+
+To use a key, you simply need to write it in your request. You can write it in the JSon request's body, or as a get parameter. For a source key, the parameter name is simply `Key`. For a user key, the parameter name is `UserKey`. Some API endpoints need a `Key` parameter while some others need a `UserKey` parameter. You can't use a user key as a key, or a key as a user key.
+
+
+
 Errors
 ------
 
@@ -32,7 +71,7 @@ Some errors do add other fields. There is a list of errors you can get:
 Routes
 ------
 
-### `GET /Right/{StreamId}`
+### `GET /Right/{StreamId}` <a name="Route_Right"></a>
 
 Get the [rights][Right] that your [key][Key] has on the given stream. Return value looks like:
 
@@ -70,7 +109,8 @@ Set the [right][Right] of the given [source][Source] on the given [stream][Strea
         }
     }
 
-### `GET /Source`
+
+### `GET /Source` <a name="Route_Source"></a>
 
 Get some informations on the source corresponding to the given [key][Key]. You need to provide a [key][Key] in field `Key`. You will get your [source key][Key], [source][Source] name, your [source][Source] id, some informations about the user, and a list of related [streams][Stream], with their id and their [right][Right]. Your Return value looks like:
 
@@ -125,7 +165,8 @@ Creates a new source. You need to give your [user key][UserKey] and a [source][S
         }
     }
 
-### `GET /Stream/{StreamId}`
+
+### `GET /Stream/{StreamId}` <a name="Route_Stream"></a>
 
 Returns some data concerning the given stream. Need a [key][key] that has [read access][right] on this stream. Return value looks like:
 
@@ -143,6 +184,7 @@ Returns some data concerning the given stream. Need a [key][key] that has [read 
         }
     }
 
+
 ### `GET /Stream/{StreamId}/Pull/{EventId}`
 
 Get the [event][Event]. You must provide a [key][Key] that has [read access][Right] to the [stream][Stream]. Return value looks like:
@@ -157,6 +199,7 @@ Get the [event][Event]. You must provide a [key][Key] that has [read access][Rig
             }
         }
     }
+
 
 ### `GET /Stream/{StreamId}/Pull/{FromEventId}/{ToEventId}`
 
@@ -188,7 +231,7 @@ Push a new [event][Event]. You need to provide a [key][Key] that has [write acce
     ?
 
 
-### `* GET /User`
+### `* GET /User` <a name="Route_User"></a>
 
 Get informations on the user represented by the [user key][UserKey] that you must provide. Return value looks like:
 
@@ -264,6 +307,15 @@ Data
 
 [Key]: #Key "Get some details"
 [UserKey]: #UserKey "Get some details"
+
 [Right]: #Right "Get some details"
 [Stream]: #Stream "Get some details"
 [Source]: #Source "Get some details"
+[Event]: #Event "Get some details"
+[User]: #User "Get some details"
+
+[Route_Stream]: #Route_Stream "Get some details"
+[Route_Source]: #Route_Source "Get some details"
+[Route_Right]: #Route_Right "Get some details"
+[Route_User]: #Route_User "Get some details"
+
