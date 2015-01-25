@@ -185,6 +185,13 @@ Same as `/Stream/{StreamId}/Pull/{EventId}`, except that you don't choose `Event
 
 Push a new [event][Event]. You need to provide a [key][Key] that has [write access][Right] to the [stream][Stream]. You must provide a `Message` field in your body containing the new event's message. Return value looks like:
 
+    ?
+
+
+### `* GET /User`
+
+Get informations on the user represented by the [user key][UserKey] that you must provide. Return value looks like:
+
     {
       "Success": true,
       "Response":
@@ -216,9 +223,9 @@ Push a new [event][Event]. You need to provide a [key][Key] that has [write acce
     }
 
 
-### `* GET /User`
+### `GET /User/{UserId}`
 
-Get informations on the user represented by the [user key][UserKey] that you must provide. Return value looks like:
+Get informations on the user represented by its id. Return value looks like:
 
     {
       "Success": true,
@@ -232,12 +239,6 @@ Get informations on the user represented by the [user key][UserKey] that you mus
         }
     }
 
-
-### `GET /User/{UserId}`
-
-Get informations on the user represented by its id. Return value looks like:
-
-    ?
 
 
 
