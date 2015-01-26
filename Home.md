@@ -34,6 +34,6 @@ Contributors Documentation
 If you intend to hack on Evernest source code, these documentation pages are for you:
 
  * [Project Organisation](https://github.com/Evernest/Evernest/wiki/Project-Organisation)
- * [Front-Back API](https://github.com/Evernest/Evernest/wiki/Front-Back-API)
+ * [Front API](https://github.com/Evernest/Evernest/wiki/Front-API)
  * [Coding Guidelines](https://github.com/Evernest/Evernest/wiki/Coding-Guidelines)
 
