@@ -25,7 +25,7 @@ Evernest API
 Overview
 --------
 
-Not case sensitive
+The API is available here : (http://evernest-api.azurewebsites.net](http://evernest-api.azurewebsites.net)
 
 
 Authentication <a name="Authentication"></a>
